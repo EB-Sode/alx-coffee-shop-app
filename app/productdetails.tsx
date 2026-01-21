@@ -1,4 +1,4 @@
-import ProductDetailsPage from "../src/pages/ProductDetails";
+import ProductDetailsPage from "../src/pages/ProductDetailsPage";
 
 export default function ProductDetails() {
     return <ProductDetailsPage />;

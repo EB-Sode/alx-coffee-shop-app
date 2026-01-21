@@ -6,12 +6,13 @@ import { Typography } from "../constants/typography";
 type Props = {
   title: string;
   onPress?: () => void;
+  style: object;
 };
 
-export function PrimaryButton({ title, onPress }: Props) {
+export function PrimaryButton({ title, onPress, style }: Props) {
   return (
-    <Pressable style={styles.button} onPress={onPress}>
-      <Text style={[styles.text]}>{title}</Text>
+    <Pressable style={[styles.button, style]} onPress={onPress}>
+      <Text style={styles.text}>{title}</Text>
     </Pressable>
   );
 }

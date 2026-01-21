@@ -3,7 +3,6 @@ import { Feather } from "@expo/vector-icons";
 import { Colors } from "../constants/colors";
 import { Spacing } from "../constants/spacing";
 import { Typography } from "../constants/typography";
-import { useNavigation } from "@react-navigation/native";
 
 
 export function CoffeeCard({ image, name, label, price, onPress }: any) {

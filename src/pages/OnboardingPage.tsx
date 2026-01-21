@@ -1,39 +1,52 @@
+// pages/OnboardingPage.tsx
 import { View, Text, StyleSheet, ImageBackground } from "react-native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { useNavigation } from "@react-navigation/native";
 import { Typography } from "../constants/typography";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { StatusBar } from "expo-status-bar";
+import { RootStackParamList } from "../navigation/AppNavigator";
+
+
+type OnboardingNavigationProp = NativeStackNavigationProp<RootStackParamList, "Onboarding">;
 
 export default function OnboardingPage() {
+  const navigation = useNavigation<OnboardingNavigationProp>();
+
   return (
     <>
-    <StatusBar style="light" translucent backgroundColor="transparent" />
-    <View style={styles.container}>
-  {/* HERO IMAGE */}
-  <View style={styles.hero}>
-    <ImageBackground
-      source={require("../assets/images/coffee6.png")}
-      style={styles.heroImage}
-      resizeMode="cover"
-    >
-    </ImageBackground>
-  </View>
+      <StatusBar style="light" translucent backgroundColor="transparent" />
+      <View style={styles.container}>
+        {/* HERO IMAGE */}
+        <View style={styles.hero}>
+          <ImageBackground
+            source={require("../assets/images/coffee6.png")}
+            style={styles.heroImage}
+            resizeMode="cover"
+          />
+        </View>
 
-  {/* CONTENT */}
-  <View style={styles.content}>
-    <View style={styles.textBlock}>
-      <Text style={styles.heading}>
-        Fall in Love with{`\n`}Coffee in Blissful{`\n`}Delight!
-      </Text>
+        {/* CONTENT */}
+        <View style={styles.content}>
+          <View style={styles.textBlock}>
+            <Text style={styles.heading}>
+              Fall in Love with{`\n`}Coffee in Blissful{`\n`}Delight!
+            </Text>
 
-      <Text style={styles.body}>
-        Welcome to our cozy coffee corner, where every cup is delightful for you.
-      </Text>
-    </View>
-    <PrimaryButton title="Get Started" />
-  </View>
-</View>
+            <Text style={styles.body}>
+              Welcome to our cozy coffee corner, where every cup is delightful for you.
+            </Text>
+          </View>
+
+          <PrimaryButton
+            style={styles.getStartedButton}
+            title="Get Started"
+            onPress={() => navigation.navigate("Home")}
+          />
+        </View>
+      </View>
     </>
-    );
+  );
 }
 
 const styles = StyleSheet.create({
@@ -53,7 +66,6 @@ const styles = StyleSheet.create({
     height: "100%",
     justifyContent: "flex-end",
   },
-
 
   /* CONTENT BELOW IMAGE */
   content: {
@@ -83,5 +95,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
   },
-
+  getStartedButton: {
+    width: "100%",
+  },
 });

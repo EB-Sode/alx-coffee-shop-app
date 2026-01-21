@@ -3,23 +3,21 @@ import { Feather } from "@expo/vector-icons";
 import { Colors } from "../constants/colors";
 import { Typography } from "../constants/typography";
 import { Spacing } from "../constants/spacing";
-import { useRoute, useNavigation } from "@react-navigation/native";
+import { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { RootStackParamList } from "../navigation/AppNavigator";
+import { PrimaryButton } from "../components/PrimaryButton";
 
+type Props = NativeStackScreenProps<RootStackParamList, "ProductDetailsPage">;
 
+export default function ProductDetailsPage({ route, navigation }: Props) {
+  const { name, label, price, image } = route.params;
 
-
-export default function ProductDetailsPage() {
-    const route = useRoute();
-    const { name, label, price, image } = route.params as any;
-    const navigation = useNavigation();
   return (
-    
     <View style={styles.container}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-
         {/* TOP BAR */}
         <View style={styles.topBar}>
           <Feather
@@ -27,27 +25,22 @@ export default function ProductDetailsPage() {
             size={24}
             color={Colors.textPrimary}
             onPress={() => navigation.goBack()}
-            />
-            <Text style={styles.topTitle}>Details</Text>
+          />
+          <Text style={styles.topTitle}>Details</Text>
           <Feather name="heart" size={24} color={Colors.textPrimary} />
         </View>
 
         {/* IMAGE CARD */}
         <View style={styles.imageCard}>
-          <Image
-            source={image}
-            style={styles.image}
-            resizeMode="contain"
-            />
-
+          <Image source={image} style={styles.image} resizeMode="contain" />
         </View>
-
 
         {/* 1️⃣ NAME + SUBTITLE */}
         <View style={styles.infoBlock}>
           <Text style={styles.name}>{name}</Text>
           <Text style={styles.subtitle}>{label}</Text>
         </View>
+
 
         {/* 2️⃣ RATING */}
         <View style={styles.ratingRow}>
@@ -102,9 +95,11 @@ export default function ProductDetailsPage() {
           <Text style={styles.price}>${price}</Text>
         </View>
 
-        <View style={styles.buyButton}>
-          <Text style={styles.buyText}>Buy Now</Text>
-        </View>
+      <PrimaryButton
+        style={styles.buyButton} 
+        title="Buy Now"
+        onPress={() => navigation.navigate("CoffeeOrder")}
+      />
       </View>
     </View>
   );
@@ -134,6 +129,12 @@ const styles = StyleSheet.create({
     ...Typography.subheading,
     color: Colors.textPrimary,
   },
+
+  buyButton: {
+    height: 56,
+    width: 217,
+  },
+
 
   /* IMAGE */
   imageCard: {
