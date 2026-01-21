@@ -5,4 +5,7 @@ export const Colors = {
   textPrimary: "#313131",
   textMuted: "#E3E3E3",
   border: "#F9F2ED",
+  white: '#FFFFFF',
+  black: "000",
+  grey: "#A2A2A2"
 };

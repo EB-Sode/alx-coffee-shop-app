@@ -1,10 +1,5 @@
-import { View } from "react-native";
-import { PrimaryButton } from "../src/components/PrimaryButton";
+import Onboarding from "./onboarding";
 
-export default function Home() {
-  return (
-    <View style={{ padding: 24 }}>
-      <PrimaryButton title="Get Started" />
-    </View>
-  );
+export default function Index() {
+  return <Onboarding />;
 }

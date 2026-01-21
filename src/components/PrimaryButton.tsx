@@ -11,7 +11,7 @@ type Props = {
 export function PrimaryButton({ title, onPress }: Props) {
   return (
     <Pressable style={styles.button} onPress={onPress}>
-      <Text style={[Typography.body, styles.text]}>{title}</Text>
+      <Text style={[styles.text]}>{title}</Text>
     </Pressable>
   );
 }
@@ -19,6 +19,9 @@ export function PrimaryButton({ title, onPress }: Props) {
 const styles = StyleSheet.create({
   button: {
     height: 48,
+    width: "100%",
+    minHeight: Spacing.xxxl,
+    paddingVertical: Spacing.md,
     backgroundColor: Colors.primary,
     borderRadius: 12,
     alignItems: "center",
@@ -26,6 +29,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   text: {
-    color: "#fff",
+    ...Typography.button,
+    color: "#FFFFFF",
+    textAlign: "center",
+    flexShrink: 1,
   },
 });

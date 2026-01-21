@@ -29,4 +29,10 @@ export const Typography = {
     fontSize: 12,
     lineHeight: 12,
   },
+
+  button: {
+    fontFamily: "Sora-SemiBold",
+    fontSize: 16,
+    lineHeight: 20,
+  },
 };
