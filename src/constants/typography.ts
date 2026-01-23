@@ -11,8 +11,14 @@ export const Typography = {
   },
   subheading: {
     fontFamily: "Sora-SemiBold",
-    fontSize: 18,
+    fontSize: 20,
     lineHeight: 24,
+  },
+
+  subheading2: {
+    fontFamily: "Sora-SemiBold",
+    fontSize:18,
+    lineHeight:20,
   },
   body: {
     fontFamily: "Sora-Regular",
@@ -26,8 +32,8 @@ export const Typography = {
   },
   tag: {
     fontFamily: "Sora-Light",
-    fontSize: 12,
-    lineHeight: 12,
+    fontSize: 14,
+    lineHeight: 14,
   },
 
   button: {

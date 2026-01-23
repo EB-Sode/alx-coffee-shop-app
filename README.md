@@ -1,69 +1,216 @@
-# Welcome to your Expo app 👋
+# Frontend Application – Development Documentation
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Overview
 
-## Get started
+This repository documents the end-to-end development of the frontend application built as part of the ProDev Frontend Engineering journey. The application targets **mobile-first delivery and logistics use cases**, with a focus on clean UI, predictable navigation, cross-platform compatibility, and scalable architecture.
 
-1. Install dependencies
+The project was developed using **React Native with Expo**, while intentionally transitioning away from **Expo Router** in favor of **React Navigation** to gain more explicit control over navigation behavior and application structure.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## Key Features
 
-   ```bash
-   npx expo start
-   ```
+* **Cross-platform support**: Runs on Android, iOS, and Web
+* **React Navigation-based routing** (Stack & Tab navigation)
+* **Delivery tracking interface**
+* **Map integration**
 
-In the output, you'll find options to open the app in a
+  * Native maps on mobile
+  * Placeholder/static map for web compatibility
+* **Reusable UI components**
+* **TypeScript-first development**
+* **Separation of concerns (screens, components, navigation)**
+* **Error handling for platform-specific limitations**
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Tech Stack
 
-## Get a fresh project
+### Core
 
-When you're ready, run:
+* React Native
+* Expo (custom-managed usage)
+* TypeScript
 
-```bash
-npm run reset-project
+### Navigation
+
+* @react-navigation/native
+* @react-navigation/native-stack
+* @react-navigation/bottom-tabs
+
+### UI & Utilities
+
+* React Native Gesture Handler
+* React Native Reanimated
+* Expo Vector Icons
+
+### Platform APIs
+
+* react-native-maps (mobile)
+* WebView / placeholder rendering (web)
+
+---
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── CoffeeCard/
+│   ├── DeliveryMap/
+│   └── PrimaryButton/
+│
+├── constants/
+│   ├── colors/
+│   ├── spacing/
+│   └── typography/
+|
+├── navigation/
+│   ├── AppNavigator.tsx
+│
+├── pages/
+│   ├── ProductDetailsPage.tsx
+│   ├── DeliveryPage.tsx
+│   ├── OnboardingPage.tsx
+│   ├── HomePage.tsx
+│   └── CoffeeOrder.tsx
+│
+├── assets/
+│   ├── images/
+│   └── icons/
+│   └── fonts/
+├── utils/
+│   └── platform.ts
+│
+└── App.tsx
+
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## Navigation Architecture
 
-To learn more about developing your project with Expo, look at the following resources:
+### Why React Navigation over Expo Router
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Expo Router was initially explored for file-based routing, but several limitations were encountered:
 
-## Join the community
+* Reduced control over navigation state
+* Difficulties debugging nested routes
+* Web and mobile inconsistencies
 
-Join our community of developers creating universal apps.
+Switching to **React Navigation** provided:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+* Explicit navigation flow
+* Better stack and tab control
+* Easier platform-based conditional rendering
+* Improved debugging and maintainability
 
-app/
- ├── index.tsx
- ├── login.tsx
- ├── register.tsx
+### Navigation Flow
 
-components/
- ├── Button.tsx
- ├── Input.tsx
- ├── Header.tsx
+* **Root Stack Navigator**
+* **Bottom Tab Navigator** for primary screens
+* Nested stacks for feature-specific flows
 
-constants/
- ├── colors.ts
- ├── spacing.ts
- ├── typography.ts
+---
 
-assets/
- ├── fonts/
- ├── images/
+## Map Handling Strategy
+
+### Mobile
+
+* `react-native-maps` used for live map rendering
+* Full interaction (zoom, markers, tracking)
+
+### Web
+
+* Native maps are not fully supported
+* Implemented a **placeholder/static map view**
+* Prevents crashes and ensures UI consistency
+
+This was handled using platform checks:
+
+```ts
+import { Platform } from 'react-native';
+
+if (Platform.OS === 'web') {
+  // render placeholder
+} else {
+  // render native map
+}
+```
+
+---
+
+## Asset Management
+
+* Assets imported using ES module syntax
+* `require()` avoided due to strict TypeScript and bundler rules
+* Centralized asset exports used where necessary
+
+---
+
+## Development Process
+
+1. **Project initialization with Expo**
+2. **UI prototyping and screen layout**
+3. **Navigation setup and refactor**
+4. **Platform-specific feature handling**
+5. **Type safety improvements**
+6. **Performance and structure cleanup**
+7. **Documentation and final polish**
+
+---
+
+## Challenges Faced
+
+### Navigation Conflicts
+
+* Confusion when mixing Expo Router and React Navigation
+* Required full removal of Expo Router to avoid conflicts
+
+### Platform Differences
+
+* Maps working on mobile but failing on web
+* WebView limitations
+
+### Asset Imports
+
+* `require()` forbidden errors
+* Required refactoring to static imports
+
+### TypeScript Strictness
+
+* Navigation props typing
+* Web vs native component compatibility
+
+---
+
+## Lessons Learned
+
+* Explicit navigation scales better for complex apps
+* Platform checks are essential in cross-platform apps
+* Early architectural decisions significantly impact maintainability
+* TypeScript strict mode catches issues early but requires discipline
+
+---
+
+## Future Improvements
+
+* Dynamic map provider for web
+* State management (Zustand / Redux Toolkit)
+* Authentication flow
+* API integration for live delivery data
+* Improved error boundaries
+
+---
+
+## Author
+
+**Etiemana Sode**
+Frontend / Backend Engineer (in progress)
+Cybersecurity & Software Engineering Background
+
+---
+
+## Status
+
+This frontend is actively evolving and serves as a strong foundation for more advanced features and backend integration.

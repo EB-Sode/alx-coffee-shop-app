@@ -34,7 +34,7 @@ export default function OnboardingPage() {
             </Text>
 
             <Text style={styles.body}>
-              Welcome to our cozy coffee corner, where every cup is delightful for you.
+              Welcome to our cozy coffee corner, where{'\n'}every cup is delightful for you.
             </Text>
           </View>
 

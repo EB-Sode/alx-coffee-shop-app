@@ -1,13 +1,28 @@
 import { View, Text, StyleSheet, Image, ScrollView } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+
 import { Typography } from "../constants/typography";
 import { Colors } from "../constants/colors";
-import { Feather } from "@expo/vector-icons";
 import { Spacing } from "../constants/spacing";
+
+import { Feather } from "@expo/vector-icons";
+import Fontisto from '@expo/vector-icons/Fontisto';
+import AntDesign from '@expo/vector-icons/AntDesign';
+import Iconis from "../assets/icons/Iconis.svg";
+import Home from "../assets/icons/Home.svg";
+
+
+
 import { CoffeeCard } from "../components/CoffeeCard";
+
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../navigation/AppNavigator";
+
+
+
+
+
 
 type HomeScreenNavigationProp = NativeStackNavigationProp<
   RootStackParamList,
@@ -20,10 +35,10 @@ export default function HomePage() {
   const categories = ["All Coffee", "Machiato", "Latte", "Americano"];
   const coffees = [
     {
-      name: "Cafe Mocha",
+      name: "Caffe Mocha",
       label: "Deep Foam",
       price: "4.53",
-      image: require("../assets/images/coffee2.png"),
+      image: require("../assets/images/coffee6a.png"),
     },
     {
       name: "Flat White",
@@ -58,11 +73,13 @@ export default function HomePage() {
           <View style={styles.topRow}>
             <View>
               <Text style={styles.locationLabel}>Location</Text>
-              <Text style={styles.location}>Bilzen, Tanjungbalai</Text>
+
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+                <Text style={styles.location}>Bilzen, Tanjungbalai</Text>
+                <AntDesign name="down" size={16} color={Colors.grey} marginLeft={4} />
+              </View>
             </View>
-            <View style={styles.profileButton}>
-              <Feather name="user" size={24} color={Colors.border} />
-            </View>
+            
           </View>
 
           {/* SEARCH BAR */}
@@ -70,6 +87,9 @@ export default function HomePage() {
             <View style={styles.searchBar}>
               <Feather name="search" size={20} color={Colors.textMuted} style={styles.searchIcon} />
               <Text style={styles.searchPlaceholder}>Search coffee</Text>
+            </View>
+            <View style={styles.profileButton}>
+              <Iconis width={20} height={20} />
             </View>
           </View>
         </LinearGradient>
@@ -126,10 +146,12 @@ export default function HomePage() {
 
       {/* 4️⃣ FOOTER */}
       <View style={styles.footer}>
-        <Feather name="home" size={24} color={Colors.primary} />
+        <View>
+          <Home width={30} height={30} />
+        </View>
         <Feather name="heart" size={24} color={Colors.grey} />
         <Feather name="shopping-bag" size={24} color={Colors.grey} />
-        <Feather name="clock" size={24} color={Colors.grey} />
+        <Fontisto name="bell" size={24} color="grey" />
       </View>
     </View>
   );
@@ -150,9 +172,10 @@ const styles = StyleSheet.create({
   locationLabel: { ...Typography.caption, color: Colors.textMuted },
   location: { ...Typography.subheading, color: Colors.border, marginTop: Spacing.xs },
   profileButton: { width: 52, height: 52, borderRadius: 12, backgroundColor: Colors.primary, justifyContent: "center", alignItems: "center" },
+  
 
   searchRow: { flexDirection: "row", alignItems: "center" },
-  searchBar: { flex: 1, height: 52, flexDirection: "row", alignItems: "center", backgroundColor: Colors.secondary, borderRadius: 16, paddingHorizontal: Spacing.md },
+  searchBar: { flex: 1, height: 52, width: 259, flexDirection: "row", alignItems: "center", backgroundColor: Colors.secondary, borderRadius: 16, paddingHorizontal: Spacing.md },
   searchIcon: { marginRight: Spacing.sm },
   searchPlaceholder: { ...Typography.body, color: Colors.grey },
 

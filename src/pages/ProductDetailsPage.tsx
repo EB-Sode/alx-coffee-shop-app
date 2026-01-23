@@ -1,11 +1,13 @@
-import { View, Text, StyleSheet, Image, ScrollView } from "react-native";
-import { Feather } from "@expo/vector-icons";
+import { View, Text, StyleSheet, ScrollView, ImageBackground } from "react-native";
+import { Feather, Ionicons } from "@expo/vector-icons";
 import { Colors } from "../constants/colors";
 import { Typography } from "../constants/typography";
 import { Spacing } from "../constants/spacing";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../navigation/AppNavigator";
 import { PrimaryButton } from "../components/PrimaryButton";
+
+
 
 type Props = NativeStackScreenProps<RootStackParamList, "ProductDetailsPage">;
 
@@ -31,24 +33,51 @@ export default function ProductDetailsPage({ route, navigation }: Props) {
         </View>
 
         {/* IMAGE CARD */}
-        <View style={styles.imageCard}>
-          <Image source={image} style={styles.image} resizeMode="contain" />
-        </View>
+        <ImageBackground
+          source={image}
+          style={styles.imageCard}
+          imageStyle={styles.imageBackground}
+        >
+        </ImageBackground>
 
+        <View style={styles.infoContainer}>
+          <View style={styles.titleRow}>
         {/* 1️⃣ NAME + SUBTITLE */}
         <View style={styles.infoBlock}>
           <Text style={styles.name}>{name}</Text>
           <Text style={styles.subtitle}>{label}</Text>
         </View>
 
+        <View style={styles.iconGroup}>
+            <View style={styles.iconBox}>
+              <Ionicons name="bicycle-outline" size={18} color="#C67C4E" />
+            </View>
+            <View style={styles.iconBox}>
+              <Ionicons name="cafe-outline" size={18} color="#C67C4E" />
+            </View>
+            <View style={styles.iconBox}>
+              <Ionicons name="wine-outline" size={18} color="#C67C4E" />
+            </View>
+          </View>
+          </View>
+        </View>
 
         {/* 2️⃣ RATING */}
         <View style={styles.ratingRow}>
           <View style={styles.ratingLeft}>
-            <Feather name="star" size={16} color={Colors.primary} />
+            <Ionicons name="star" size={16} color={Colors.primary} />
             <Text style={styles.ratingText}>4.8</Text>
             <Text style={styles.reviewText}>(230)</Text>
           </View>
+        </View>
+
+        {/* 4️⃣ DESCRIPTION */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Description</Text>
+          <Text style={styles.description}>
+            A cappuccino is an approximately 150 ml (5 oz){'\n'} beverage, with 25 ml of espresso coffee and{'\n'} 85ml of fresh milk the fo.. 
+            <Text style={styles.readMore}>Read More</Text>
+          </Text>
         </View>
 
         {/* 3️⃣ SIZE SELECTOR */}
@@ -77,30 +106,22 @@ export default function ProductDetailsPage({ route, navigation }: Props) {
           </View>
         </View>
 
-        {/* 4️⃣ DESCRIPTION */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Description</Text>
-          <Text style={styles.description}>
-            A cappuccino is an approximately 150 ml beverage, with 25 ml of espresso
-            coffee and 85ml of fresh milk foam.
-          </Text>
-        </View>
-
       </ScrollView>
 
       {/* 5️⃣ PRICE + BUY */}
       <View style={styles.footer}>
-        <View>
+        <View style={styles.priceBlock}>
           <Text style={styles.priceLabel}>Price</Text>
           <Text style={styles.price}>${price}</Text>
         </View>
 
-      <PrimaryButton
-        style={styles.buyButton} 
-        title="Buy Now"
-        onPress={() => navigation.navigate("CoffeeOrder")}
-      />
+        <PrimaryButton
+          title="Buy Now"
+          style={styles.buyButton}
+          onPress={() => navigation.navigate("CoffeeOrder")}
+        />
       </View>
+
     </View>
   );
 }
@@ -108,7 +129,7 @@ export default function ProductDetailsPage({ route, navigation }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.border,
+    backgroundColor: Colors.white,
   },
 
   scrollContent: {
@@ -129,27 +150,50 @@ const styles = StyleSheet.create({
     ...Typography.subheading,
     color: Colors.textPrimary,
   },
-
-  buyButton: {
-    height: 56,
-    width: 217,
+  infoContainer: {
+    paddingBottom: 30,
   },
 
+ iconGroup: {
+    flexDirection: "row",
+  },
 
-  /* IMAGE */
-  imageCard: {
-    height: 202,
-    backgroundColor: "#FFFFFF",
-    borderRadius: 16,
-    marginTop: Spacing.xl,
-    justifyContent: "center",
+  titleRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "center",
   },
 
-  image: {
-    width: "80%",
-    height: "80%",
+  iconBox: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    backgroundColor: "#F7F7F7",
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 8,
   },
+
+imageCard: {
+  height: 202,
+  width: "100%",
+  borderRadius: 16,
+  overflow: "hidden",
+  justifyContent: "center",
+  alignItems: "center",
+  marginTop: Spacing.lg,
+},
+
+imageBackground: {
+  resizeMode: "cover",
+  opacity: 0.9, 
+},
+
+cupImage: {
+  width: "50%",
+  height: "100%",
+},
+
 
   /* INFO */
   infoBlock: {
@@ -157,13 +201,13 @@ const styles = StyleSheet.create({
   },
 
   name: {
-    ...Typography.title,
+    ...Typography.subheading,
     color: Colors.textPrimary,
   },
 
   subtitle: {
     ...Typography.body,
-    color: Colors.textMuted,
+    color: Colors.grey,
     marginTop: 4,
   },
 
@@ -181,18 +225,22 @@ const styles = StyleSheet.create({
 
   ratingText: {
     marginLeft: 4,
-    ...Typography.body,
+    ...Typography.button,
   },
-
+  readMore: {
+    ...Typography.button,
+    color: Colors.primary,
+  },
   reviewText: {
     marginLeft: 4,
     ...Typography.caption,
-    color: Colors.textMuted,
+    color: Colors.grey,
   },
 
   /* SECTIONS */
   section: {
     marginTop: Spacing.xl,
+    width: 327
   },
 
   sectionTitle: {
@@ -204,21 +252,23 @@ const styles = StyleSheet.create({
   sizeRow: {
     flexDirection: "row",
     gap: Spacing.md,
+    width: 320,
+    height: 41,
   },
 
   sizeItem: {
-    width: 56,
+    width: 96,
     height: 40,
     borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    borderWidth: 2,
+    borderColor: Colors.textMuted,
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: "#FFFFFF",
   },
 
   sizeItemActive: {
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.border,
     borderColor: Colors.primary,
   },
 
@@ -228,48 +278,52 @@ const styles = StyleSheet.create({
   },
 
   sizeTextActive: {
-    color: "#FFFFFF",
+    color: Colors.primary,
   },
 
   /* DESCRIPTION */
   description: {
-    ...Typography.body,
-    color: Colors.textMuted,
+    ...Typography.tag,
+    color: Colors.grey,
     lineHeight: 22,
   },
 
   /* FOOTER */
   footer: {
-    position: "absolute",
-    bottom: 0,
-    width: "100%",
-    height: 120,
-    backgroundColor: "#FFFFFF",
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    padding: Spacing.lg,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
+  position: "absolute",
+  bottom: 0,
+  width: "100%",
+  backgroundColor: "#FFFFFF",
+  borderTopLeftRadius: 24,
+  borderTopRightRadius: 24,
+  paddingHorizontal: Spacing.lg,
+  paddingVertical: Spacing.md,
+  flexDirection: "row",
+  alignItems: "center",
+  marginBottom: 30,
+  gap: Spacing.lg,
+},
 
-  priceLabel: {
-    ...Typography.caption,
-    color: Colors.textMuted,
-  },
+priceBlock: {
+  width: 80,
+},
 
-  price: {
-    ...Typography.title,
-    color: Colors.primary,
-  },
+priceLabel: {
+  ...Typography.body,
+  color: Colors.grey,
+},
 
-  buyButton: {
-    height: 56,
-    width: 180,
-    borderRadius: 16,
-    backgroundColor: Colors.primary,
-    justifyContent: "center",
-    alignItems: "center",
+price: {
+  ...Typography.heading,
+  color: Colors.primary,
+},
+
+buyButton: {
+  // flex: 1,          // 🔥 THIS IS THE KEY
+  height: 56,
+  borderRadius: 16,
+  width: 217,
+  marginLeft: 20,
   },
 
   buyText: {

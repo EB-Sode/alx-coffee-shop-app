@@ -9,9 +9,12 @@ import {
   Pressable 
 } from 'react-native';
 
+import { PrimaryButton } from '../components/PrimaryButton';
+
 // Mock navigation prop type - replace with your actual navigation type
 type NavigationProp = {
   goBack: () => void;
+  navigate: (screen: string) => void;
 };
 
 type CoffeeOrderPageProps = {
@@ -191,8 +194,12 @@ export default function CoffeeOrderPage({ navigation, route }: CoffeeOrderPagePr
 
       {/* Order Button */}
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.orderButton}>
-          <Text style={styles.orderButtonText}>Order</Text>
+        <TouchableOpacity >
+                <PrimaryButton
+                  style={styles.buyButton} 
+                  title="Order"
+                  onPress={() => navigation?.navigate("DeliveryDetails")}
+                />
         </TouchableOpacity>
       </View>
     </View>
@@ -302,6 +309,16 @@ const styles = StyleSheet.create({
   actionText: {
     fontSize: 12,
     color: '#2F2D2C',
+  },
+
+  buyButton: {
+    height: 56,
+    width: '100%',
+    marginBottom: 20,
+    borderRadius: 16,
+    backgroundColor: '#C67C4E',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   divider: {
     height: 4,
@@ -466,20 +483,10 @@ const styles = StyleSheet.create({
   },
   footer: {
     paddingHorizontal: 24,
-    paddingVertical: 16,
+    paddingVertical: 24,
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
     borderTopColor: '#F1F1F1',
   },
-  orderButton: {
-    backgroundColor: '#C67C4E',
-    paddingVertical: 16,
-    borderRadius: 16,
-    alignItems: 'center',
-  },
-  orderButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
+ 
 });

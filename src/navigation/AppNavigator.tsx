@@ -5,6 +5,7 @@ import OnboardingPage from "../pages/OnboardingPage";
 import HomePage from "../pages/HomePage";
 import ProductDetailsPage from "../pages/ProductDetailsPage";
 import CoffeeOrder from "../pages/CoffeeOrder";
+import DeliveryPage from "../pages/DeliveryPage";
 
 export type RootStackParamList = {
   Home: undefined;
@@ -40,6 +41,7 @@ export default function AppNavigator() {
         <Stack.Screen name="Home" component={HomePage} />
         <Stack.Screen name="ProductDetailsPage" component={ProductDetailsPage} />
         <Stack.Screen name="CoffeeOrder" component={CoffeeOrder} />
+        <Stack.Screen name="DeliveryDetails" component={DeliveryPage} />
         
       </Stack.Navigator>
     </NavigationContainer>
